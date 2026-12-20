@@ -1,0 +1,236 @@
+---- Users ----
+1 | create user | expected 201 | got 201 | OK
+    body: {
+    "id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john11307@example.com"
+}
+2 | same email again | expected 400 | got 400 | OK
+    body: {
+    "error": "Email already registered"
+}
+3 | empty names and bad email | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+4 | missing fields | expected 400 | got 400 | OK
+    body: {
+    "errors": {
+        "email": "'email' is a required property",
+        "last_name": "'last_name' is a required property"
+    },
+    "message": "Input payload validation failed"
+}
+5 | get user | expected 200 | got 200 | OK
+    body: {
+    "id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john11307@example.com"
+}
+6 | unknown user | expected 404 | got 404 | OK
+    body: {
+    "error": "User not found"
+}
+7 | list users | expected 200 | got 200 | OK
+    body: [
+    {
+        "id": "eb1e80a3-01c3-4d75-9ce5-420671259eff",
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "john.doe@example.com"
+    },
+    {
+        "id": "e2a3a49f-74a1-4eda-8979-b3ccaf183ba0",
+        "first_name": "Jane",
+        "last_name": "Doe",
+        "email": "jane20820@example.com"
+    },
+    {
+        "id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "john11307@example.com"
+    }
+]
+8 | update user | expected 200 | got 200 | OK
+    body: {
+    "id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "email": "jane22028@example.com"
+}
+---- Amenities ----
+9 | create amenity | expected 201 | got 201 | OK
+    body: {
+    "id": "3c1eb0bf-0044-41d3-afe2-feb5f293c489",
+    "name": "Wi-Fi"
+}
+10 | empty name | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+11 | list amenities | expected 200 | got 200 | OK
+    body: [
+    {
+        "id": "cb6456dd-48f9-4b05-a6ed-bca885820999",
+        "name": "Air Conditioning"
+    },
+    {
+        "id": "3c1eb0bf-0044-41d3-afe2-feb5f293c489",
+        "name": "Wi-Fi"
+    }
+]
+12 | get amenity | expected 200 | got 200 | OK
+    body: {
+    "id": "3c1eb0bf-0044-41d3-afe2-feb5f293c489",
+    "name": "Wi-Fi"
+}
+13 | unknown amenity | expected 404 | got 404 | OK
+    body: {
+    "error": "Amenity not found"
+}
+14 | update amenity | expected 200 | got 200 | OK
+    body: {
+    "message": "Amenity updated successfully"
+}
+---- Places ----
+15 | create place | expected 201 | got 201 | OK
+    body: {
+    "id": "dea9d930-0091-470b-b3da-6e43c9a02663",
+    "title": "Cozy Apartment",
+    "description": "A nice place to stay",
+    "price": 100.0,
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "owner_id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727"
+}
+16 | unknown owner | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+17 | negative price | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+18 | latitude 100 | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+19 | longitude -200 | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+20 | empty title | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+21 | list places | expected 200 | got 200 | OK
+    body: [
+    {
+        "id": "53990f56-66eb-4be5-a4ad-1ff23795e505",
+        "title": "Luxury Condo",
+        "latitude": 37.7749,
+        "longitude": -122.4194
+    },
+    {
+        "id": "dea9d930-0091-470b-b3da-6e43c9a02663",
+        "title": "Cozy Apartment",
+        "latitude": 37.7749,
+        "longitude": -122.4194
+    }
+]
+22 | place details | expected 200 | got 200 | OK
+    body: {
+    "id": "dea9d930-0091-470b-b3da-6e43c9a02663",
+    "title": "Cozy Apartment",
+    "description": "A nice place to stay",
+    "price": 100.0,
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "owner": {
+        "id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+        "first_name": "Jane",
+        "last_name": "Doe",
+        "email": "jane22028@example.com"
+    },
+    "amenities": [
+        {
+            "id": "3c1eb0bf-0044-41d3-afe2-feb5f293c489",
+            "name": "Air Conditioning"
+        }
+    ],
+    "reviews": []
+}
+23 | unknown place | expected 404 | got 404 | OK
+    body: {
+    "error": "Place not found"
+}
+24 | update place | expected 200 | got 200 | OK
+    body: {
+    "message": "Place updated successfully"
+}
+---- Reviews ----
+25 | create review | expected 201 | got 201 | OK
+    body: {
+    "id": "607e46bd-05da-4200-a88f-a6cafae00316",
+    "text": "Great place to stay!",
+    "rating": 5,
+    "user_id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+    "place_id": "dea9d930-0091-470b-b3da-6e43c9a02663"
+}
+26 | rating 6 | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+27 | unknown user | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+28 | empty text | expected 400 | got 400 | OK
+    body: {
+    "error": "Invalid input data"
+}
+29 | list reviews | expected 200 | got 200 | OK
+    body: [
+    {
+        "id": "607e46bd-05da-4200-a88f-a6cafae00316",
+        "text": "Great place to stay!",
+        "rating": 5
+    }
+]
+30 | get review | expected 200 | got 200 | OK
+    body: {
+    "id": "607e46bd-05da-4200-a88f-a6cafae00316",
+    "text": "Great place to stay!",
+    "rating": 5,
+    "user_id": "ecfe6e89-fe5a-4f8d-822e-7ffd4aefb727",
+    "place_id": "dea9d930-0091-470b-b3da-6e43c9a02663"
+}
+31 | update review | expected 200 | got 200 | OK
+    body: {
+    "message": "Review updated successfully"
+}
+32 | reviews of a place | expected 200 | got 200 | OK
+    body: [
+    {
+        "id": "607e46bd-05da-4200-a88f-a6cafae00316",
+        "text": "Amazing stay!",
+        "rating": 4
+    }
+]
+33 | reviews of unknown place | expected 404 | got 404 | OK
+    body: {
+    "error": "Place not found"
+}
+34 | delete review | expected 200 | got 200 | OK
+    body: {
+    "message": "Review deleted successfully"
+}
+35 | delete it again | expected 404 | got 404 | OK
+    body: {
+    "error": "Review not found"
+}
+
+All 35 tests are OK
