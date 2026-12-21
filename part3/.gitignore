@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+instance/
+*.db
+CLAUDE.md
+.claude/
+.env
+.vscode/
+*.pyc
+.pytest_cache/
